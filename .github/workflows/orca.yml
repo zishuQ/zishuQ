@@ -1,4 +1,4 @@
-name: Update Orca contributions
+name: Update open source contributions
 
 on:
   schedule:
@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Refresh Orca stars and merged pull requests
+      - name: Refresh project stars and merged pull requests
         shell: python
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,33 +39,41 @@ jobs:
               with urlopen(request, timeout=30) as response:
                   return json.load(response)
 
-          project = "stablyai/orca"
+          projects = [
+              ("stablyai/orca", 69785, "Removed repeated prompts and subagent callbacks from Antigravity replies."),
+              ("2dust/v2rayN", 10875, "Fixed a Windows cleanup error when the Wintun device was already gone."),
+              ("CherryHQ/cherry-studio", 28151, "Allowed native Antigravity sessions to start without a model selector."),
+          ]
+          start, end = "<!-- contributions:start -->", "<!-- contributions:end -->"
+          lines = [
+              start, "",
+              "| Project | Stars | Merged PRs | Contribution |",
+              "| :--- | ---: | ---: | :--- |",
+          ]
           filters = "is:pr is:merged author:zishuQ"
-          stats = api("repos/" + project)
-          search = api("search/issues?per_page=1&q=" + quote_plus(f"repo:{project} {filters}"))
-          stars, merged = stats["stargazers_count"], search["total_count"]
-          if search["incomplete_results"] or merged < 1:
-              raise RuntimeError("Incomplete results or missing known merged PR #69785")
+          for project, number, description in projects:
+              stats = api("repos/" + project)
+              search = api("search/issues?per_page=1&q=" + quote_plus(f"repo:{project} {filters}"))
+              stars, merged = stats["stargazers_count"], search["total_count"]
+              if stats["private"] or search["incomplete_results"] or merged < 1:
+                  raise RuntimeError(f"Cannot verify contribution stats for {project}")
+              url = "https://github.com/" + project
+              lines.append(
+                  f"| [{project}]({url}) | ⭐ {stars:,} | [{merged}]({url}/pulls?q={quote_plus(filters)}) "
+                  f"| [#{number}]({url}/pull/{number}) · {description} |"
+              )
+              print(f"{project} has {stars:,} stars and {merged} merged PRs by zishuQ")
+          lines.extend(["", end])
 
           endpoint = "repos/zishuQ/zishuQ/contents/README.md"
           file = api(endpoint)
           readme = base64.b64decode(file["content"]).decode()
-          start, end = "<!-- orca:start -->", "<!-- orca:end -->"
           if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(end) < readme.index(start):
-              raise RuntimeError("Check the Orca section markers in README.md")
-          url = "https://github.com/" + project
-          section = (
-              f"{start}\n\n"
-              "| Project | Stars | Merged PRs |\n"
-              "| :--- | ---: | ---: |\n"
-              f"| [{project}]({url}) | ⭐ {stars:,} | [{merged}]({url}/pulls?q={quote_plus(filters)}) |\n"
-              f"\n{end}"
-          )
-          updated = readme.split(start)[0] + section + readme.split(end)[1]
-          print(f"{stars:,} stars, {merged} merged PRs")
+              raise RuntimeError("Check the contribution markers in README.md")
+          updated = readme.split(start)[0] + "\n".join(lines) + readme.split(end)[1]
           if updated != readme:
               api(endpoint, {
-                  "message": "docs: refresh Orca contribution stats",
+                  "message": "docs: refresh contribution stats",
                   "content": base64.b64encode(updated.encode()).decode(),
                   "sha": file["sha"],
               })
