@@ -40,18 +40,18 @@ jobs:
                   return json.load(response)
 
           projects = [
-              ("stablyai/orca", 69785, "Removed repeated prompts and subagent callbacks from Antigravity replies."),
-              ("2dust/v2rayN", 10875, "Fixed a Windows cleanup error when the Wintun device was already gone."),
-              ("CherryHQ/cherry-studio", 28151, "Allowed native Antigravity sessions to start without a model selector."),
+              ("stablyai/orca", "Orca", 69785, "Removed duplicate prompts and subagent callbacks from Antigravity replies."),
+              ("2dust/v2rayN", "v2rayN", 10875, "Fixed Windows cleanup when the Wintun device was already removed."),
+              ("CherryHQ/cherry-studio", "Cherry Studio", 28151, "Enabled native Antigravity sessions without a model selector."),
           ]
           start, end = "<!-- contributions:start -->", "<!-- contributions:end -->"
           lines = [
               start, "",
-              "| Project | Stars | Merged PRs | Contribution |",
+              "| Project | Stars | Merged | Contribution |",
               "| :--- | ---: | ---: | :--- |",
           ]
           filters = "is:pr is:merged author:zishuQ"
-          for project, number, description in projects:
+          for project, name, number, description in projects:
               stats = api("repos/" + project)
               search = api("search/issues?per_page=1&q=" + quote_plus(f"repo:{project} {filters}"))
               stars, merged = stats["stargazers_count"], search["total_count"]
@@ -59,7 +59,7 @@ jobs:
                   raise RuntimeError(f"Cannot verify contribution stats for {project}")
               url = "https://github.com/" + project
               lines.append(
-                  f"| [{project}]({url}) | ⭐ {stars:,} | [{merged}]({url}/pulls?q={quote_plus(filters)}) "
+                  f"| [{name}]({url}) | {stars:,} | [{merged}]({url}/pulls?q={quote_plus(filters)}) "
                   f"| [#{number}]({url}/pull/{number}) · {description} |"
               )
               print(f"{project} has {stars:,} stars and {merged} merged PRs by zishuQ")
