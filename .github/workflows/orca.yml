@@ -1,0 +1,73 @@
+name: Update Orca contributions
+
+on:
+  schedule:
+    - cron: '17 1 * * *' # 09:17 in Shanghai
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    if: github.repository == 'zishuQ/zishuQ'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - name: Refresh Orca stars and merged pull requests
+        shell: python
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          import base64
+          import json
+          import os
+          from urllib.parse import quote_plus
+          from urllib.request import Request, urlopen
+
+          def api(path, payload=None):
+              request = Request(
+                  "https://api.github.com/" + path,
+                  method="GET" if payload is None else "PUT",
+                  data=None if payload is None else json.dumps(payload).encode(),
+                  headers={
+                      "Authorization": "Bearer " + os.environ["GH_TOKEN"],
+                      "Accept": "application/vnd.github+json",
+                      "Content-Type": "application/json",
+                  },
+              )
+              with urlopen(request, timeout=30) as response:
+                  return json.load(response)
+
+          project = "stablyai/orca"
+          filters = "is:pr is:merged author:zishuQ"
+          stats = api("repos/" + project)
+          search = api("search/issues?per_page=1&q=" + quote_plus(f"repo:{project} {filters}"))
+          stars, merged = stats["stargazers_count"], search["total_count"]
+          if search["incomplete_results"] or merged < 1:
+              raise RuntimeError("Incomplete results or missing known merged PR #69785")
+
+          endpoint = "repos/zishuQ/zishuQ/contents/README.md"
+          file = api(endpoint)
+          readme = base64.b64decode(file["content"]).decode()
+          start, end = "<!-- orca:start -->", "<!-- orca:end -->"
+          if readme.count(start) != 1 or readme.count(end) != 1 or readme.index(end) < readme.index(start):
+              raise RuntimeError("Check the Orca section markers in README.md")
+          url = "https://github.com/" + project
+          section = (
+              f"{start}\n\n"
+              "| Project | Stars | Merged PRs |\n"
+              "| :--- | ---: | ---: |\n"
+              f"| [{project}]({url}) | ⭐ {stars:,} | [{merged}]({url}/pulls?q={quote_plus(filters)}) |\n"
+              f"\n{end}"
+          )
+          updated = readme.split(start)[0] + section + readme.split(end)[1]
+          print(f"{stars:,} stars, {merged} merged PRs")
+          if updated != readme:
+              api(endpoint, {
+                  "message": "docs: refresh Orca contribution stats",
+                  "content": base64.b64encode(updated.encode()).decode(),
+                  "sha": file["sha"],
+              })
+          else:
+              print("README is up to date")
