@@ -2,7 +2,7 @@ name: Update open source contributions
 
 on:
   schedule:
-    - cron: '17 1 * * *' # 09:17 in Shanghai
+    - cron: '17 * * * *' # Every hour in Shanghai
   workflow_dispatch:
 
 permissions:
@@ -40,6 +40,7 @@ jobs:
                   return json.load(response)
 
           projects = [
+              ("farion1231/cc-switch", "CC Switch"),
               ("stablyai/orca", "Orca"),
               ("2dust/v2rayN", "v2rayN"),
               ("CherryHQ/cherry-studio", "Cherry Studio"),
@@ -55,14 +56,14 @@ jobs:
               stats = api("repos/" + project)
               search = api("search/issues?per_page=100&q=" + quote_plus(f"repo:{project} {filters}"))
               stars, merged = stats["stargazers_count"], search["total_count"]
-              if stats["private"] or search["incomplete_results"] or merged < 1:
+              if stats["private"] or search["incomplete_results"]:
                   raise RuntimeError(f"Cannot verify contribution stats for {project}")
               url = "https://github.com/" + project
               if len(search["items"]) != merged:
                   raise RuntimeError(f"Search pagination is incomplete for {project}")
               pr_links = ", ".join(
                   f"[#{item['number']}]({item['html_url']})" for item in search["items"]
-              )
+              ) or "—"
               lines.append(
                   f"| [{name}]({url}) | {stars:,} | [{merged}]({url}/pulls?q={quote_plus(filters)}) | {pr_links} |"
               )
