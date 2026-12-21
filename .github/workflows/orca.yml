@@ -44,6 +44,7 @@ jobs:
               ("stablyai/orca", "Orca"),
               ("2dust/v2rayN", "v2rayN"),
               ("CherryHQ/cherry-studio", "Cherry Studio"),
+              ("DIYgod/RSSHub", "RSSHub"),
           ]
           start, end = "<!-- contributions:start -->", "<!-- contributions:end -->"
           lines = [
