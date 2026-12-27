@@ -147,21 +147,21 @@ jobs:
               '<a href="https://github.com/zishuQ?tab=repositories&amp;type=source">Repositories</a>',
               '</p>', "",
               "## Open source", "",
-              "| Pull request | Change | Status |",
-              "| :--- | :--- | :---: |",
+              "| Pull request | ★ Stars | Change |",
+              "| :--- | ---: | :--- |",
           ]
 
-          # Newest merges first, with RSSHub at the end.
+          # Rank projects by star count, then show the latest merges first.
           def sort_key(key):
               repo, n = key
-              return repo != "DIYgod/RSSHub", entries[key][0], n
+              return stars[repo], repo, entries[key][0], n
 
           for repo, n in sorted(entries, key=sort_key, reverse=True):
               url = "https://github.com/" + repo
-              project = f'[{names[repo]}]({url} "★ {stars[repo]:,}")'
+              project = f'[{names[repo]}]({url})'
               link = f"{url}/pull/{n}"
               badge = f"[![PR merged](./assets/pr-merged.svg)]({link})"
-              lines.append(f"| {project} [#{n}]({link}) | {entries[repo, n][1]} | {badge} |")
+              lines.append(f"| {project} [#{n}]({link})<br>{badge} | **{stars[repo]:,}** | {entries[repo, n][1]} |")
           lines.extend(["", end])
 
           endpoint = "repos/zishuQ/zishuQ/contents/README.md"
