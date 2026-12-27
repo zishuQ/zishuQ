@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Refresh merged PRs and project stars
+      - name: Discover public projects and refresh merged PRs
         shell: python
         env:
           GH_TOKEN: ${{ github.token }}
@@ -22,6 +22,9 @@ jobs:
           import base64
           import json
           import os
+          import re
+          from datetime import date, datetime, timedelta, timezone
+          from html import escape
           from urllib.parse import quote_plus
           from urllib.request import Request, urlopen
 
@@ -39,10 +42,7 @@ jobs:
               with urlopen(request, timeout=30) as response:
                   return json.load(response)
 
-          # Only publish PRs to the selected public upstream repositories.
-          import re
-          from html import escape
-
+          # Pinned projects and optional PR summaries.
           projects = [
               ("farion1231/cc-switch", "CC Switch", {
                   10672: "Make the Claude Desktop Auto Mode server check optional.",
@@ -104,46 +104,14 @@ jobs:
                   9: "Link source references to the matching commit in the library.",
               }),
           ]
-          names = {repo: name for repo, name, _ in projects}
-          descriptions = {(repo, n): text for repo, _, changes in projects for n, text in changes.items()}
+          # Projects listed above bypass the star threshold. Exclusions always win.
+          MIN_STARS_EXCLUSIVE = 10_000
+          EXCLUDED_REPO_IDS = {745389302}  # Team repositories, including after a rename.
+          configured = {repo.casefold(): name for repo, name, _ in projects}
+          descriptions = {(repo.casefold(), n): text for repo, _, changes in projects for n, text in changes.items()}
           start, end = "<!-- contributions:start -->", "<!-- contributions:end -->"
 
-          def merged_prs():
-              query = quote_plus("author:zishuQ is:public is:pr is:merged")
-              results = []
-              for page in range(1, 11):
-                  data = api(f"search/issues?per_page=100&page={page}&q={query}")
-                  if data["incomplete_results"]:
-                      break
-                  results.extend(data["items"])
-                  if len(results) == data["total_count"]:
-                      return results
-              raise RuntimeError("Incomplete GitHub search, keeping the previous README")
-
-          entries = {}
-          for pr in merged_prs():
-              repo = pr["repository_url"].split("/repos/")[-1]
-              if repo not in names or pr["user"]["login"] != "zishuQ":
-                  continue
-              n = pr["number"]
-              merged_at = pr["pull_request"].get("merged_at")
-              if not merged_at or pr["html_url"] != f"https://github.com/{repo}/pull/{n}":
-                  raise RuntimeError("Cannot verify merged PR")
-              entries[repo, n] = (merged_at, descriptions.get((repo, n), pr["title"]))
-          if not entries:
-              raise RuntimeError("No verified merges, keeping the previous README")
-
-          by_project = {}
-          for (repo, n), (merged_at, change) in entries.items():
-              by_project.setdefault(repo, []).append((merged_at, n, change))
-
-          stars = {}
-          for repo in by_project:
-              stats = api("repos/" + repo)
-              if stats["private"]:
-                  raise RuntimeError("Unexpected private repository")
-              stars[repo] = stats["stargazers_count"]
-
+          # Optional per-repository artwork overrides. A skin selects both the sprite and gem.
           icons = {
               "stablyai/orca": "orca",
               "farion1231/cc-switch": "switch",
@@ -152,6 +120,77 @@ jobs:
               "DIYgod/RSSHub": "signal",
               "assafelovic/gpt-researcher": "book",
           }
+          overrides = {repo.casefold(): icon for repo, icon in icons.items()}
+          themes = {
+              "signal": {"rss", "atom", "feeds", "news", "podcast", "monitoring", "observability"},
+              "plane": {"networking", "network", "proxy", "vpn", "dns", "http", "router"},
+              "orca": {"kubernetes", "docker", "containers", "cloud", "devops", "infrastructure"},
+              "cherry": {"desktop", "frontend", "ui", "electron", "tauri", "react", "vue"},
+              "book": {"docs", "documentation", "research", "education", "llm", "ai", "rag"},
+              "switch": {"cli", "terminal", "developer-tools", "editor", "automation"},
+          }
+
+          def choose_icon(key, info):
+              if key in overrides:
+                  return overrides[key]
+              tags = set(info.get("topics") or []) | set(re.split(r"[-_./]+", key))
+              for icon, keywords in themes.items():
+                  if tags & keywords:
+                      return icon
+              # Keep unclassified projects consistent across refreshes and renames.
+              return tuple(themes)[info["id"] % len(themes)]
+
+          def merged_prs(first, last):
+              query = quote_plus(f"author:zishuQ is:public is:pr is:merged created:{first}..{last}")
+              results = {}
+              for page in range(1, 11):
+                  data = api(f"search/issues?sort=created&order=asc&per_page=100&page={page}&q={query}")
+                  if data["incomplete_results"]:
+                      break
+                  # GitHub only exposes the first 1,000 matches for any single search.
+                  if data["total_count"] > 1000 and first < last:
+                      mid = first + timedelta(days=(last - first).days // 2)
+                      return merged_prs(first, mid) + merged_prs(mid + timedelta(days=1), last)
+                  results.update((pr["id"], pr) for pr in data["items"])
+                  if len(results) == data["total_count"]:
+                      return list(results.values())
+                  if len(data["items"]) < 100:
+                      break
+              raise RuntimeError("Incomplete GitHub search, keeping the previous README")
+
+          candidates = {}
+          for pr in merged_prs(date(2008, 1, 1), datetime.now(timezone.utc).date()):
+              repo = pr["repository_url"].removeprefix("https://api.github.com/repos/")
+              if not re.fullmatch(r"[A-Za-z0-9-]+/[A-Za-z0-9_.-]+", repo):
+                  raise RuntimeError("Invalid repository path")
+              if repo.split("/")[0].casefold() == "zishuq" or pr["user"]["login"].casefold() != "zishuq":
+                  continue
+              n = pr["number"]
+              merged_at = pr["pull_request"].get("merged_at")
+              if not merged_at or pr["html_url"] != f"https://github.com/{repo}/pull/{n}":
+                  raise RuntimeError("Cannot verify merged PR")
+              change = descriptions.get((repo.casefold(), n), pr["title"])
+              candidates.setdefault(repo, []).append((merged_at, n, change))
+
+          names, stars, artwork, by_project = {}, {}, {}, {}
+          for repo, prs in candidates.items():
+              info = api("repos/" + repo)
+              key = repo.casefold()
+              if info["full_name"].casefold() != key:
+                  raise RuntimeError("Repository mismatch")
+              if (info["private"] or info["visibility"] != "public" or
+                      info["owner"]["login"].casefold() == "zishuq" or info["id"] in EXCLUDED_REPO_IDS):
+                  continue
+              if key not in configured and info["stargazers_count"] <= MIN_STARS_EXCLUSIVE:
+                  continue
+              names[repo] = configured.get(key, info["name"])
+              stars[repo] = info["stargazers_count"]
+              artwork[repo] = choose_icon(key, info)
+              by_project[repo] = prs
+          if not by_project:
+              raise RuntimeError("No verified merges, keeping the previous README")
+          total = sum(len(prs) for prs in by_project.values())
+          print(f"Displaying {total} merged PRs in {len(by_project)} public projects")
 
           def pixel(name, width):
               return f'<picture><img src="./assets/pixel/{name}.svg" width="{width}" align="absmiddle" alt="" /></picture>'
@@ -159,7 +198,7 @@ jobs:
           lines = [
               start, "",
               '<p align="center">',
-              f'  <strong>{len(entries)} merged PRs</strong> · {len(stars)} projects · '
+              f'  <strong>{total} merged PRs</strong> · {len(stars)} projects · '
               '<a href="https://github.com/zishuQ?tab=repositories&amp;type=source">Repositories</a>',
               '</p>', "",
               f'## {pixel("chest", 36)} Open source', "",
@@ -176,7 +215,7 @@ jobs:
               prs = sorted(by_project[repo], reverse=True)
               count = len(prs)
               label = "PR" if count == 1 else "PRs"
-              icon = icons.get(repo, "book")
+              icon = artwork[repo]
               project_name = escape(names[repo]).replace("CC Switch", "CC&#160;Switch")
               gem = pixel("gem-" + icon, 14)
               gems = " ".join("".join([gem] * min(5, count - i)) for i in range(0, count, 5))
