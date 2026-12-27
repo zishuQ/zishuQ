@@ -14,7 +14,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 3
     steps:
-      - name: Refresh project stars and merged pull requests
+      - name: Refresh public PR statuses and project stars
         shell: python
         env:
           GH_TOKEN: ${{ github.token }}
@@ -39,12 +39,27 @@ jobs:
               with urlopen(request, timeout=30) as response:
                   return json.load(response)
 
-          # Only feature selected upstream repositories. Keep RSSHub last.
+          # Only publish PRs to the selected public upstream repositories.
+          import re
+
+          groups = [
+              ("AI assistants", ["farion1231/cc-switch", "CherryHQ/cherry-studio"]),
+              ("Coding agents", ["stablyai/orca", "anomalyco/opencode"]),
+              ("Agent tools", ["openclaw/openclaw", "assafelovic/gpt-researcher"]),
+              ("Infrastructure", ["kubernetes/kubernetes", "docker/cli", "ggml-org/llama.cpp", "home-assistant/core"]),
+              ("Python and documentation", ["tqdm/tqdm", "tqdm/tqdm.github.io"]),
+              ("Networking and feeds", ["2dust/v2rayN", "DIYgod/RSSHub"]),
+          ]
           projects = [
               ("farion1231/cc-switch", "CC Switch", {
+                  10672: "Make the Claude Desktop Auto Mode server check optional.",
+                  10671: "Stop resending reasoning signatures that Claude has rejected.",
+                  10670: "Enforce the initial timeout for streamed Responses API requests.",
                   10673: "Count tokens even when OpenAI-compatible providers stream usage in unexpected formats.",
               }),
               ("stablyai/orca", "Orca", {
+                  69861: "Show why a shared bot could not be downloaded.",
+                  69825: "Check that a room can receive replies before starting a worker.",
                   69856: "Stop re-reading folders when their parent is collapsed.",
                   69836: "Explain when bot workers override tab preferences.",
                   69805: "Hide broken reply commands when a plugin hands work to a bot.",
@@ -68,43 +83,117 @@ jobs:
                   24296: "Clarify how to diagnose Weibo video and Live Photo failures.",
                   24295: "Report CAPTCHA challenges on empty Kuaishou profiles.",
               }),
+              ("kubernetes/kubernetes", "Kubernetes", {
+                  145071: "Retry reads of allocated DRA resources when scoring nodes.",
+              }),
+              ("docker/cli", "Docker CLI", {
+                  7651: "Keep the original file if `docker save` or `docker export` stops early.",
+              }),
+              ("ggml-org/llama.cpp", "llama.cpp", {
+                  36017: "Reject invalid IPv4 addresses when generating JSON from a schema.",
+              }),
+              ("home-assistant/core", "Home Assistant", {
+                  200015: "Fix play/pause on DLNA players that advertise one action at a time.",
+              }),
+              ("anomalyco/opencode", "OpenCode", {
+                  76529: "Let the Korean input method handle Right Alt on Windows.",
+              }),
+              ("openclaw/openclaw", "OpenClaw", {
+                  231135: "Identify the settings directory that needs write access.",
+                  224844: "Show approval buttons when connecting a Codex CLI session.",
+                  224583: "Resume Codex sessions in paths that end with spaces.",
+              }),
+              ("tqdm/tqdm", "tqdm", {
+                  2029: "Show how to format fractional progress with `unit_scale`.",
+                  2028: "Preserve the initial order of progress labels passed as an OrderedDict.",
+              }),
+              ("tqdm/tqdm.github.io", "tqdm docs", {
+                  9: "Link source references to the matching commit in the library.",
+              }),
           ]
+          featured = [
+              ("stablyai/orca", 69785),
+              ("docker/cli", 7651),
+              ("ggml-org/llama.cpp", 36017),
+              ("assafelovic/gpt-researcher", 2603),
+          ]
+          names = {repo: name for repo, name, _ in projects}
+          descriptions = {(repo, n): text for repo, _, changes in projects for n, text in changes.items()}
           start, end = "<!-- contributions:start -->", "<!-- contributions:end -->"
-          filters = "is:pr is:merged author:zishuQ"
-          rows = []
-          total = 0
-          for project, name, descriptions in projects:
-              stats = api("repos/" + project)
-              search = api("search/issues?per_page=100&q=" + quote_plus(f"repo:{project} {filters}"))
-              items = sorted(search["items"], key=lambda pr: -pr["number"])
-              if stats["private"] or search["incomplete_results"] or len(items) != search["total_count"]:
-                  raise RuntimeError(f"Cannot verify contributions for {project}")
-              if not descriptions.keys() <= {item["number"] for item in items}:
-                  raise RuntimeError(f"Missing known contributions for {project}")
-              url = "https://github.com/" + project
-              changes = []
-              for item in items:
-                  n = item["number"]
-                  if not item["pull_request"]["merged_at"] or item["user"]["login"] != "zishuQ":
-                      raise RuntimeError(f"Unexpected pull request for {project}")
-                  changes.append(f"[#{n}]({url}/pull/{n}) " + descriptions.get(n, "View changes"))
-              total += len(changes)
-              stars = stats["stargazers_count"]
-              label = "PR" if len(changes) == 1 else "PRs"
-              count = f"[{len(changes)} {label}]({url}/pulls?q={quote_plus(filters)})"
-              rows.append(f"| **[{name}]({url})**<br>★&nbsp;{stars:,}<br>{count} | {'<br>'.join(changes)} |")
 
+          def search(state):
+              query = quote_plus(f"author:zishuQ is:public is:pr is:{state}")
+              results = []
+              for page in range(1, 11):
+                  data = api(f"search/issues?per_page=100&page={page}&q={query}")
+                  if data["incomplete_results"]:
+                      break
+                  results.extend(data["items"])
+                  if len(results) == data["total_count"]:
+                      return results
+              raise RuntimeError("Incomplete GitHub search, keeping the previous README")
+
+          entries = {}
+          for state in ("open", "merged"):
+              for pr in search(state):
+                  repo = pr["repository_url"].split("/repos/")[-1]
+                  if repo not in names or pr["user"]["login"] != "zishuQ":
+                      continue
+                  n = pr["number"]
+                  if not pr.get("pull_request") or pr["html_url"] != f"https://github.com/{repo}/pull/{n}":
+                      raise RuntimeError("Unexpected PR link")
+                  if state == "merged" and not pr["pull_request"].get("merged_at"):
+                      raise RuntimeError("Unconfirmed merge")
+                  status = "draft" if state == "open" and pr.get("draft") else state
+                  title = re.sub(r"([^\w .,/-])", lambda m: "&#%d;" % ord(m[1]), pr["title"])
+                  entries[repo, n] = (status, descriptions.get((repo, n), title))
+
+          stars = {}
+          for repo in sorted({repo for repo, _ in entries}):
+              stats = api("repos/" + repo)
+              if stats["private"]:
+                  raise RuntimeError("Unexpected private repository")
+              stars[repo] = stats["stargazers_count"]
+
+          def table(keys):
+              rows = ["| Pull request | Change | Status |", "| :--- | :--- | :---: |"]
+              for repo, n in keys:
+                  status, change = entries[repo, n]
+                  url = "https://github.com/" + repo
+                  project = f'[{names[repo]}]({url} "★ {stars[repo]:,}")'
+                  link = f"{url}/pull/{n}"
+                  badge = f"[![PR {status}](./assets/pr-{status}.svg)]({link})"
+                  rows.append(f"| {project} [#{n}]({link}) | {change} | {badge} |")
+              return rows + [""]
+
+          counts = {s: sum(status == s for status, _ in entries.values()) for s in ("merged", "open", "draft")}
           lines = [
               start, "",
               '<p align="center">',
-              f'  <strong>{total} merged PRs</strong> &nbsp;·&nbsp; {len(rows)} projects &nbsp;·&nbsp; '
+              f'  <strong>{counts["merged"]} merged</strong> · {counts["open"]} open · {counts["draft"]} draft · '
               '<a href="https://github.com/zishuQ?tab=repositories&amp;type=source">Repositories</a>',
               '</p>', "",
-              "## Open source contributions", "",
-              "| Project | Merged changes |",
-              "| :--- | :--- |",
-              *rows, "", end,
+              "## Open source", "",
           ]
+          top = [key for key in featured if key in entries]
+          if top:
+              lines.extend(table(top))
+          shown = set(top)
+          for group, repos in groups:
+              keys = [(repo, n) for repo in repos for r, n in sorted(entries, reverse=True)
+                      if r == repo and (repo, n) not in shown]
+              if not keys:
+                  continue
+              summary = " · ".join(names[r] for r in repos if any(k[0] == r for k in keys))
+              lines.extend([
+                  "<details>",
+                  f"<summary><strong>{group}</strong> &nbsp;·&nbsp; {summary}</summary>",
+                  "", *table(keys), "</details>", "",
+              ])
+              shown.update(keys)
+          if shown != set(entries) or not shown:
+              raise RuntimeError("Check the PR groups before publishing")
+          lines.append(end)
 
           endpoint = "repos/zishuQ/zishuQ/contents/README.md"
           file = api(endpoint)
