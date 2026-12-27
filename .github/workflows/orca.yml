@@ -39,37 +39,72 @@ jobs:
               with urlopen(request, timeout=30) as response:
                   return json.load(response)
 
+          # Only feature selected upstream repositories. Keep RSSHub last.
           projects = [
-              ("farion1231/cc-switch", "CC Switch"),
-              ("stablyai/orca", "Orca"),
-              ("2dust/v2rayN", "v2rayN"),
-              ("CherryHQ/cherry-studio", "Cherry Studio"),
-              ("DIYgod/RSSHub", "RSSHub"),
+              ("farion1231/cc-switch", "CC Switch", {
+                  10673: "Count tokens even when OpenAI-compatible providers stream usage in unexpected formats.",
+              }),
+              ("stablyai/orca", "Orca", {
+                  69856: "Stop re-reading folders when their parent is collapsed.",
+                  69836: "Explain when bot workers override tab preferences.",
+                  69805: "Hide broken reply commands when a plugin hands work to a bot.",
+                  69785: "Hide echoed prompts and subagent callbacks in replies.",
+                  69760: "Use the correct Azure DevOps collection for SSH clones.",
+              }),
+              ("2dust/v2rayN", "v2rayN", {
+                  10876: "Add a separate Xray Route Only switch for TUN.",
+                  10875: "Handle Wintun removal when the device is already gone.",
+              }),
+              ("CherryHQ/cherry-studio", "Cherry Studio", {
+                  28151: "Allow native Antigravity sessions without a model selector.",
+                  28150: "Distinguish folder names with leading or trailing spaces.",
+                  28149: "Block unsupported Astra videos before sending a message.",
+              }),
+              ("assafelovic/gpt-researcher", "GPT Researcher", {
+                  2603: "Keep Xquik results even if one tweet has malformed author data.",
+                  2601: "Skip GetXAPI and Xquik calls for zero or negative limits.",
+              }),
+              ("DIYgod/RSSHub", "RSSHub", {
+                  24296: "Clarify how to diagnose Weibo video and Live Photo failures.",
+                  24295: "Report CAPTCHA challenges on empty Kuaishou profiles.",
+              }),
           ]
           start, end = "<!-- contributions:start -->", "<!-- contributions:end -->"
-          lines = [
-              start, "",
-              "| Project | Stars | Merged | PRs |",
-              "| :--- | ---: | ---: | :--- |",
-          ]
           filters = "is:pr is:merged author:zishuQ"
-          for project, name in projects:
+          rows = []
+          total = 0
+          for project, name, descriptions in projects:
               stats = api("repos/" + project)
               search = api("search/issues?per_page=100&q=" + quote_plus(f"repo:{project} {filters}"))
-              stars, merged = stats["stargazers_count"], search["total_count"]
-              if stats["private"] or search["incomplete_results"]:
-                  raise RuntimeError(f"Cannot verify contribution stats for {project}")
+              items = sorted(search["items"], key=lambda pr: -pr["number"])
+              if stats["private"] or search["incomplete_results"] or len(items) != search["total_count"]:
+                  raise RuntimeError(f"Cannot verify contributions for {project}")
+              if not descriptions.keys() <= {item["number"] for item in items}:
+                  raise RuntimeError(f"Missing known contributions for {project}")
               url = "https://github.com/" + project
-              if len(search["items"]) != merged:
-                  raise RuntimeError(f"Search pagination is incomplete for {project}")
-              pr_links = ", ".join(
-                  f"[#{item['number']}]({item['html_url']})" for item in search["items"]
-              ) or "—"
-              lines.append(
-                  f"| [{name}]({url}) | {stars:,} | [{merged}]({url}/pulls?q={quote_plus(filters)}) | {pr_links} |"
-              )
-              print(f"{project} has {stars:,} stars and {merged} merged PRs by zishuQ")
-          lines.extend(["", end])
+              changes = []
+              for item in items:
+                  n = item["number"]
+                  if not item["pull_request"]["merged_at"] or item["user"]["login"] != "zishuQ":
+                      raise RuntimeError(f"Unexpected pull request for {project}")
+                  changes.append(f"[#{n}]({url}/pull/{n}) " + descriptions.get(n, "View changes"))
+              total += len(changes)
+              stars = stats["stargazers_count"]
+              label = "PR" if len(changes) == 1 else "PRs"
+              count = f"[{len(changes)} {label}]({url}/pulls?q={quote_plus(filters)})"
+              rows.append(f"| **[{name}]({url})**<br>★&nbsp;{stars:,}<br>{count} | {'<br>'.join(changes)} |")
+
+          lines = [
+              start, "",
+              '<p align="center">',
+              f'  <strong>{total} merged PRs</strong> &nbsp;·&nbsp; {len(rows)} projects &nbsp;·&nbsp; '
+              '<a href="https://github.com/zishuQ?tab=repositories&amp;type=source">Repositories</a>',
+              '</p>', "",
+              "## Open source contributions", "",
+              "| Project | Merged changes |",
+              "| :--- | :--- |",
+              *rows, "", end,
+          ]
 
           endpoint = "repos/zishuQ/zishuQ/contents/README.md"
           file = api(endpoint)
