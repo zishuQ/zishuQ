@@ -29,7 +29,7 @@
   <tbody>
     <tr>
       <td valign="top"><strong><a href="https://github.com/stablyai/orca">Orca</a></strong></td>
-      <td valign="top" align="right"><strong>215,682</strong></td>
+      <td valign="top" align="right"><strong>215,688</strong></td>
       <td valign="top">
         <details>
           <summary><strong>5 PRs</strong></summary>
