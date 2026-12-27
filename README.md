@@ -29,14 +29,14 @@
   <tbody>
     <tr>
       <td valign="middle"><a href="https://github.com/anomalyco/opencode"><picture><img src="./assets/pixel/terminal.svg" width="32" align="absmiddle" alt="" /></picture> <strong>OpenCode</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>236,721</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>236,722</strong></td>
       <td valign="middle">
         <strong>1&#160;PR</strong> <kbd><picture><img src="./assets/pixel/gem-terminal.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/anomalyco/opencode/pull/76588">#76588</a> Render plugin images in virtual list rows.
       </td>
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/stablyai/orca"><picture><img src="./assets/pixel/orca.svg" width="32" align="absmiddle" alt="" /></picture> <strong>Orca</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>215,959</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>215,964</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>5&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/stablyai/orca/pull/69856">#69856</a> Skip folder reads under collapsed parents.</summary>
@@ -56,7 +56,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/2dust/v2rayN"><picture><img src="./assets/pixel/plane.svg" width="32" align="absmiddle" alt="" /></picture> <strong>v2rayN</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>123,843</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>123,844</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-plane.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-plane.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/2dust/v2rayN/pull/10876">#10876</a> Add a TUN switch for Xray Route Only.</summary>
@@ -66,7 +66,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/CherryHQ/cherry-studio"><picture><img src="./assets/pixel/cherry.svg" width="32" align="absmiddle" alt="" /></picture> <strong>Cherry Studio</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>54,846</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>54,847</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>3&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/CherryHQ/cherry-studio/pull/28149">#28149</a> Block unsupported Astra videos before sending.</summary>
@@ -77,7 +77,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/DIYgod/RSSHub"><picture><img src="./assets/pixel/signal.svg" width="32" align="absmiddle" alt="" /></picture> <strong>RSSHub</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>47,823</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>47,824</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>3&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/DIYgod/RSSHub/pull/24361">#24361</a> Add a feed for WMO seasonal climate reports.</summary>
