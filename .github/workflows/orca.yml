@@ -41,6 +41,7 @@ jobs:
 
           # Only publish PRs to the selected public upstream repositories.
           import re
+          from html import escape
 
           projects = [
               ("farion1231/cc-switch", "CC Switch", {
@@ -128,13 +129,16 @@ jobs:
               merged_at = pr["pull_request"].get("merged_at")
               if not merged_at or pr["html_url"] != f"https://github.com/{repo}/pull/{n}":
                   raise RuntimeError("Cannot verify merged PR")
-              title = re.sub(r"([^\w .,/-])", lambda m: "&#%d;" % ord(m[1]), pr["title"])
-              entries[repo, n] = (merged_at, descriptions.get((repo, n), title))
+              entries[repo, n] = (merged_at, descriptions.get((repo, n), pr["title"]))
           if not entries:
               raise RuntimeError("No verified merges, keeping the previous README")
 
+          by_project = {}
+          for (repo, n), (merged_at, change) in entries.items():
+              by_project.setdefault(repo, []).append((merged_at, n, change))
+
           stars = {}
-          for repo in sorted({repo for repo, _ in entries}):
+          for repo in by_project:
               stats = api("repos/" + repo)
               if stats["private"]:
                   raise RuntimeError("Unexpected private repository")
@@ -147,22 +151,33 @@ jobs:
               '<a href="https://github.com/zishuQ?tab=repositories&amp;type=source">Repositories</a>',
               '</p>', "",
               "## Open source", "",
-              "| Pull request | ★ Stars | Change |",
-              "| :--- | ---: | :--- |",
+              '<table>',
+              '  <thead><tr>',
+              '    <th align="left" width="175">Project</th>',
+              '    <th align="right" width="120">★ Stars</th>',
+              '    <th align="left" width="565">Merged PRs</th>',
+              '  </tr></thead>',
+              '  <tbody>',
           ]
-
-          # Rank projects by star count, then show the latest merges first.
-          def sort_key(key):
-              repo, n = key
-              return stars[repo], repo, entries[key][0], n
-
-          for repo, n in sorted(entries, key=sort_key, reverse=True):
+          for repo in sorted(by_project, key=lambda r: (-stars[r], names[r])):
               url = "https://github.com/" + repo
-              project = f'[{names[repo]}]({url})'
-              link = f"{url}/pull/{n}"
-              badge = f"[![PR merged](./assets/pr-merged.svg)]({link})"
-              lines.append(f"| {project} [#{n}]({link})<br>{badge} | **{stars[repo]:,}** | {entries[repo, n][1]} |")
-          lines.extend(["", end])
+              prs = sorted(by_project[repo], reverse=True)
+              count = len(prs)
+              label = "PR" if count == 1 else "PRs"
+              lines.extend([
+                  '    <tr>',
+                  f'      <td valign="top"><strong><a href="{url}">{escape(names[repo])}</a></strong></td>',
+                  f'      <td valign="top" align="right"><strong>{stars[repo]:,}</strong></td>',
+                  '      <td valign="top">',
+                  '        <details>',
+                  f'          <summary><strong>{count} {label}</strong></summary>',
+              ])
+              for _, n, change in prs:
+                  link = f"{url}/pull/{n}"
+                  text = re.sub(r"`([^`]+)`", r"<code>\1</code>", escape(change))
+                  lines.append(f'          <div><a href="{link}">#{n}</a> {text}</div>')
+              lines.extend(['        </details>', '      </td>', '    </tr>'])
+          lines.extend(['  </tbody>', '</table>', '', end])
 
           endpoint = "repos/zishuQ/zishuQ/contents/README.md"
           file = api(endpoint)
