@@ -144,18 +144,30 @@ jobs:
                   raise RuntimeError("Unexpected private repository")
               stars[repo] = stats["stargazers_count"]
 
+          icons = {
+              "stablyai/orca": "orca",
+              "farion1231/cc-switch": "switch",
+              "2dust/v2rayN": "plane",
+              "CherryHQ/cherry-studio": "cherry",
+              "DIYgod/RSSHub": "signal",
+              "assafelovic/gpt-researcher": "book",
+          }
+
+          def pixel(name, width):
+              return f'<picture><img src="./assets/pixel/{name}.svg" width="{width}" align="absmiddle" alt="" /></picture>'
+
           lines = [
               start, "",
               '<p align="center">',
               f'  <strong>{len(entries)} merged PRs</strong> · {len(stars)} projects · '
               '<a href="https://github.com/zishuQ?tab=repositories&amp;type=source">Repositories</a>',
               '</p>', "",
-              "## Open source", "",
+              f'## {pixel("chest", 36)} Open source', "",
               '<table>',
               '  <thead><tr>',
-              '    <th align="left" width="175">Project</th>',
-              '    <th align="right" width="120">★ Stars</th>',
-              '    <th align="left" width="565">Merged PRs</th>',
+              '    <th align="left" width="210">Project</th>',
+              '    <th align="right" width="135">Stars</th>',
+              '    <th align="left" width="515">Merged PRs</th>',
               '  </tr></thead>',
               '  <tbody>',
           ]
@@ -164,13 +176,17 @@ jobs:
               prs = sorted(by_project[repo], reverse=True)
               count = len(prs)
               label = "PR" if count == 1 else "PRs"
+              icon = icons.get(repo, "book")
+              project_name = escape(names[repo]).replace("CC Switch", "CC&#160;Switch")
+              gem = pixel("gem-" + icon, 14)
+              gems = " ".join("".join([gem] * min(5, count - i)) for i in range(0, count, 5))
               lines.extend([
                   '    <tr>',
-                  f'      <td valign="top"><strong><a href="{url}">{escape(names[repo])}</a></strong></td>',
-                  f'      <td valign="top" align="right"><strong>{stars[repo]:,}</strong></td>',
-                  '      <td valign="top">',
+                  f'      <td valign="middle"><a href="{url}">{pixel(icon, 32)} <strong>{project_name}</strong></a></td>',
+                  f'      <td valign="middle" align="right">{pixel("star", 18)} <strong>{stars[repo]:,}</strong></td>',
+                  '      <td valign="middle">',
                   '        <details>',
-                  f'          <summary><strong>{count} {label}</strong></summary>',
+                  f'          <summary><strong>{count} {label}</strong> <kbd>{gems}</kbd></summary>',
               ])
               for _, n, change in prs:
                   link = f"{url}/pull/{n}"

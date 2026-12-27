@@ -18,21 +18,21 @@
   <strong>15 merged PRs</strong> · 6 projects · <a href="https://github.com/zishuQ?tab=repositories&amp;type=source">Repositories</a>
 </p>
 
-## Open source
+## <picture><img src="./assets/pixel/chest.svg" width="36" align="absmiddle" alt="" /></picture> Open source
 
 <table>
   <thead><tr>
-    <th align="left" width="175">Project</th>
-    <th align="right" width="120">★ Stars</th>
-    <th align="left" width="565">Merged PRs</th>
+    <th align="left" width="210">Project</th>
+    <th align="right" width="135">Stars</th>
+    <th align="left" width="515">Merged PRs</th>
   </tr></thead>
   <tbody>
     <tr>
-      <td valign="top"><strong><a href="https://github.com/stablyai/orca">Orca</a></strong></td>
-      <td valign="top" align="right"><strong>215,688</strong></td>
-      <td valign="top">
+      <td valign="middle"><a href="https://github.com/stablyai/orca"><picture><img src="./assets/pixel/orca.svg" width="32" align="absmiddle" alt="" /></picture> <strong>Orca</strong></a></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>215,719</strong></td>
+      <td valign="middle">
         <details>
-          <summary><strong>5 PRs</strong></summary>
+          <summary><strong>5 PRs</strong> <kbd><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture></kbd></summary>
           <div><a href="https://github.com/stablyai/orca/pull/69856">#69856</a> Stop re-reading folders when their parent is collapsed.</div>
           <div><a href="https://github.com/stablyai/orca/pull/69805">#69805</a> Hide broken reply commands when a plugin hands work to a bot.</div>
           <div><a href="https://github.com/stablyai/orca/pull/69760">#69760</a> Use the correct Azure DevOps collection for SSH clones.</div>
@@ -42,32 +42,32 @@
       </td>
     </tr>
     <tr>
-      <td valign="top"><strong><a href="https://github.com/farion1231/cc-switch">CC Switch</a></strong></td>
-      <td valign="top" align="right"><strong>164,306</strong></td>
-      <td valign="top">
+      <td valign="middle"><a href="https://github.com/farion1231/cc-switch"><picture><img src="./assets/pixel/switch.svg" width="32" align="absmiddle" alt="" /></picture> <strong>CC&#160;Switch</strong></a></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>164,314</strong></td>
+      <td valign="middle">
         <details>
-          <summary><strong>1 PR</strong></summary>
+          <summary><strong>1 PR</strong> <kbd><picture><img src="./assets/pixel/gem-switch.svg" width="14" align="absmiddle" alt="" /></picture></kbd></summary>
           <div><a href="https://github.com/farion1231/cc-switch/pull/10673">#10673</a> Count tokens even when OpenAI-compatible providers stream usage in unexpected formats.</div>
         </details>
       </td>
     </tr>
     <tr>
-      <td valign="top"><strong><a href="https://github.com/2dust/v2rayN">v2rayN</a></strong></td>
-      <td valign="top" align="right"><strong>123,831</strong></td>
-      <td valign="top">
+      <td valign="middle"><a href="https://github.com/2dust/v2rayN"><picture><img src="./assets/pixel/plane.svg" width="32" align="absmiddle" alt="" /></picture> <strong>v2rayN</strong></a></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>123,832</strong></td>
+      <td valign="middle">
         <details>
-          <summary><strong>2 PRs</strong></summary>
+          <summary><strong>2 PRs</strong> <kbd><picture><img src="./assets/pixel/gem-plane.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-plane.svg" width="14" align="absmiddle" alt="" /></picture></kbd></summary>
           <div><a href="https://github.com/2dust/v2rayN/pull/10876">#10876</a> Add a separate Xray Route Only switch for TUN.</div>
           <div><a href="https://github.com/2dust/v2rayN/pull/10875">#10875</a> Handle Wintun removal when the device is already gone.</div>
         </details>
       </td>
     </tr>
     <tr>
-      <td valign="top"><strong><a href="https://github.com/CherryHQ/cherry-studio">Cherry Studio</a></strong></td>
-      <td valign="top" align="right"><strong>54,842</strong></td>
-      <td valign="top">
+      <td valign="middle"><a href="https://github.com/CherryHQ/cherry-studio"><picture><img src="./assets/pixel/cherry.svg" width="32" align="absmiddle" alt="" /></picture> <strong>Cherry Studio</strong></a></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>54,842</strong></td>
+      <td valign="middle">
         <details>
-          <summary><strong>3 PRs</strong></summary>
+          <summary><strong>3 PRs</strong> <kbd><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture></kbd></summary>
           <div><a href="https://github.com/CherryHQ/cherry-studio/pull/28149">#28149</a> Block unsupported Astra videos before sending a message.</div>
           <div><a href="https://github.com/CherryHQ/cherry-studio/pull/28150">#28150</a> Distinguish folder names with leading or trailing spaces.</div>
           <div><a href="https://github.com/CherryHQ/cherry-studio/pull/28151">#28151</a> Allow native Antigravity sessions without a model selector.</div>
@@ -75,22 +75,22 @@
       </td>
     </tr>
     <tr>
-      <td valign="top"><strong><a href="https://github.com/DIYgod/RSSHub">RSSHub</a></strong></td>
-      <td valign="top" align="right"><strong>47,819</strong></td>
-      <td valign="top">
+      <td valign="middle"><a href="https://github.com/DIYgod/RSSHub"><picture><img src="./assets/pixel/signal.svg" width="32" align="absmiddle" alt="" /></picture> <strong>RSSHub</strong></a></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>47,821</strong></td>
+      <td valign="middle">
         <details>
-          <summary><strong>2 PRs</strong></summary>
+          <summary><strong>2 PRs</strong> <kbd><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture></kbd></summary>
           <div><a href="https://github.com/DIYgod/RSSHub/pull/24295">#24295</a> Report CAPTCHA challenges on empty Kuaishou profiles.</div>
           <div><a href="https://github.com/DIYgod/RSSHub/pull/24296">#24296</a> Clarify how to diagnose Weibo video and Live Photo failures.</div>
         </details>
       </td>
     </tr>
     <tr>
-      <td valign="top"><strong><a href="https://github.com/assafelovic/gpt-researcher">GPT Researcher</a></strong></td>
-      <td valign="top" align="right"><strong>31,360</strong></td>
-      <td valign="top">
+      <td valign="middle"><a href="https://github.com/assafelovic/gpt-researcher"><picture><img src="./assets/pixel/book.svg" width="32" align="absmiddle" alt="" /></picture> <strong>GPT Researcher</strong></a></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>31,360</strong></td>
+      <td valign="middle">
         <details>
-          <summary><strong>2 PRs</strong></summary>
+          <summary><strong>2 PRs</strong> <kbd><picture><img src="./assets/pixel/gem-book.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-book.svg" width="14" align="absmiddle" alt="" /></picture></kbd></summary>
           <div><a href="https://github.com/assafelovic/gpt-researcher/pull/2603">#2603</a> Keep Xquik results even if one tweet has malformed author data.</div>
           <div><a href="https://github.com/assafelovic/gpt-researcher/pull/2601">#2601</a> Skip GetXAPI and Xquik calls for zero or negative limits.</div>
         </details>
