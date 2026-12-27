@@ -22,7 +22,7 @@
 
 | Pull request | Change | Status |
 | :--- | :--- | :---: |
-| [Orca](https://github.com/stablyai/orca "★ 215,665") [#69785](https://github.com/stablyai/orca/pull/69785) | Hide echoed prompts and subagent callbacks in replies. | [![PR merged](./assets/pr-merged.svg)](https://github.com/stablyai/orca/pull/69785) |
+| [Orca](https://github.com/stablyai/orca "★ 215,669") [#69785](https://github.com/stablyai/orca/pull/69785) | Hide echoed prompts and subagent callbacks in replies. | [![PR merged](./assets/pr-merged.svg)](https://github.com/stablyai/orca/pull/69785) |
 | [Docker CLI](https://github.com/docker/cli "★ 6,181") [#7651](https://github.com/docker/cli/pull/7651) | Keep the original file if `docker save` or `docker export` stops early. | [![PR open](./assets/pr-open.svg)](https://github.com/docker/cli/pull/7651) |
 | [llama.cpp](https://github.com/ggml-org/llama.cpp "★ 140,894") [#36017](https://github.com/ggml-org/llama.cpp/pull/36017) | Reject invalid IPv4 addresses when generating JSON from a schema. | [![PR open](./assets/pr-open.svg)](https://github.com/ggml-org/llama.cpp/pull/36017) |
 | [GPT Researcher](https://github.com/assafelovic/gpt-researcher "★ 31,360") [#2603](https://github.com/assafelovic/gpt-researcher/pull/2603) | Keep Xquik results even if one tweet has malformed author data. | [![PR merged](./assets/pr-merged.svg)](https://github.com/assafelovic/gpt-researcher/pull/2603) |
@@ -47,12 +47,12 @@
 
 | Pull request | Change | Status |
 | :--- | :--- | :---: |
-| [Orca](https://github.com/stablyai/orca "★ 215,665") [#69861](https://github.com/stablyai/orca/pull/69861) | Show why a shared bot could not be downloaded. | [![PR open](./assets/pr-open.svg)](https://github.com/stablyai/orca/pull/69861) |
-| [Orca](https://github.com/stablyai/orca "★ 215,665") [#69856](https://github.com/stablyai/orca/pull/69856) | Stop re-reading folders when their parent is collapsed. | [![PR merged](./assets/pr-merged.svg)](https://github.com/stablyai/orca/pull/69856) |
-| [Orca](https://github.com/stablyai/orca "★ 215,665") [#69836](https://github.com/stablyai/orca/pull/69836) | Explain when bot workers override tab preferences. | [![PR merged](./assets/pr-merged.svg)](https://github.com/stablyai/orca/pull/69836) |
-| [Orca](https://github.com/stablyai/orca "★ 215,665") [#69825](https://github.com/stablyai/orca/pull/69825) | Check that a room can receive replies before starting a worker. | [![PR open](./assets/pr-open.svg)](https://github.com/stablyai/orca/pull/69825) |
-| [Orca](https://github.com/stablyai/orca "★ 215,665") [#69805](https://github.com/stablyai/orca/pull/69805) | Hide broken reply commands when a plugin hands work to a bot. | [![PR merged](./assets/pr-merged.svg)](https://github.com/stablyai/orca/pull/69805) |
-| [Orca](https://github.com/stablyai/orca "★ 215,665") [#69760](https://github.com/stablyai/orca/pull/69760) | Use the correct Azure DevOps collection for SSH clones. | [![PR merged](./assets/pr-merged.svg)](https://github.com/stablyai/orca/pull/69760) |
+| [Orca](https://github.com/stablyai/orca "★ 215,669") [#69861](https://github.com/stablyai/orca/pull/69861) | Show why a shared bot could not be downloaded. | [![PR open](./assets/pr-open.svg)](https://github.com/stablyai/orca/pull/69861) |
+| [Orca](https://github.com/stablyai/orca "★ 215,669") [#69856](https://github.com/stablyai/orca/pull/69856) | Stop re-reading folders when their parent is collapsed. | [![PR merged](./assets/pr-merged.svg)](https://github.com/stablyai/orca/pull/69856) |
+| [Orca](https://github.com/stablyai/orca "★ 215,669") [#69836](https://github.com/stablyai/orca/pull/69836) | Explain when bot workers override tab preferences. | [![PR merged](./assets/pr-merged.svg)](https://github.com/stablyai/orca/pull/69836) |
+| [Orca](https://github.com/stablyai/orca "★ 215,669") [#69825](https://github.com/stablyai/orca/pull/69825) | Check that a room can receive replies before starting a worker. | [![PR open](./assets/pr-open.svg)](https://github.com/stablyai/orca/pull/69825) |
+| [Orca](https://github.com/stablyai/orca "★ 215,669") [#69805](https://github.com/stablyai/orca/pull/69805) | Hide broken reply commands when a plugin hands work to a bot. | [![PR merged](./assets/pr-merged.svg)](https://github.com/stablyai/orca/pull/69805) |
+| [Orca](https://github.com/stablyai/orca "★ 215,669") [#69760](https://github.com/stablyai/orca/pull/69760) | Use the correct Azure DevOps collection for SSH clones. | [![PR merged](./assets/pr-merged.svg)](https://github.com/stablyai/orca/pull/69760) |
 | [OpenCode](https://github.com/anomalyco/opencode "★ 236,669") [#76529](https://github.com/anomalyco/opencode/pull/76529) | Let the Korean input method handle Right Alt on Windows. | [![PR open](./assets/pr-open.svg)](https://github.com/anomalyco/opencode/pull/76529) |
 
 </details>
