@@ -29,7 +29,7 @@
   <tbody>
     <tr>
       <td valign="middle"><a href="https://github.com/stablyai/orca"><picture><img src="./assets/pixel/orca.svg" width="32" align="absmiddle" alt="" /></picture> <strong>Orca</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>215,733</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>215,736</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>5 PRs</strong> <kbd><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture></kbd></summary>
