@@ -45,6 +45,9 @@ jobs:
 
           # Pinned projects and optional PR summaries.
           projects = [
+              ("ant-design/ant-design", "Ant Design", {
+                  60434: "Keep Button styles in the CSS layer set by StyleProvider.",
+              }),
               ("farion1231/cc-switch", "CC Switch", {
                   10672: "Make the Claude Desktop Auto Mode server check optional.",
                   10671: "Stop resending reasoning signatures that Claude has rejected.",
@@ -116,6 +119,7 @@ jobs:
 
           # Each project icon has a matching gem-<icon>.svg.
           icons = {
+              "ant-design/ant-design": "ant-design",
               "anomalyco/opencode": "terminal",
               "stablyai/orca": "orca",
               "farion1231/cc-switch": "switch",
