@@ -147,6 +147,6 @@
 <p align="center">
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">
-    <img src="./assets/activity.svg" width="100%" alt="GitHub activity over the past year. A pixel snake follows my contribution days.">
+    <img src="./assets/activity.svg" width="100%" alt="GitHub activity · Aurora Run. A pixel water dragon collects one crystal per active day over the last year.">
   </picture>
 </p>

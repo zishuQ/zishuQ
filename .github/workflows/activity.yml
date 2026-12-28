@@ -8,6 +8,7 @@ on:
     branches: [main]
     paths:
       - .github/scripts/activity.py
+      - assets/aurora/**
       - .github/workflows/activity.yml
 
 permissions:
