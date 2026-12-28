@@ -23,6 +23,7 @@ jobs:
           import json
           import os
           import re
+          from collections import Counter
           from datetime import date, datetime, timedelta, timezone
           from html import escape
           from urllib.parse import quote_plus
@@ -113,35 +114,73 @@ jobs:
           descriptions = {(repo.casefold(), n): text for repo, _, changes in projects for n, text in changes.items()}
           start, end = "<!-- contributions:start -->", "<!-- contributions:end -->"
 
-          # Optional per-repository artwork overrides. A skin selects both the sprite and gem.
+          # Each project icon has a matching gem-<icon>.svg.
           icons = {
               "anomalyco/opencode": "terminal",
               "stablyai/orca": "orca",
               "farion1231/cc-switch": "switch",
               "2dust/v2rayN": "plane",
+              "bytedance/deer-flow": "deer",
               "CherryHQ/cherry-studio": "cherry",
               "DIYgod/RSSHub": "signal",
               "assafelovic/gpt-researcher": "book",
+              "kubernetes/kubernetes": "helm",
+              "docker/cli": "cargo",
+              "ggml-org/llama.cpp": "llama",
+              "home-assistant/core": "cottage",
+              "openclaw/openclaw": "lobster",
+              "HKUDS/LightRAG": "lantern",
+              "tqdm/tqdm": "hourglass",
+              "tqdm/tqdm.github.io": "scroll",
           }
           overrides = {repo.casefold(): icon for repo, icon in icons.items()}
           themes = {
-              "signal": {"rss", "atom", "feeds", "news", "podcast", "monitoring", "observability"},
-              "plane": {"networking", "network", "proxy", "vpn", "dns", "http", "router"},
-              "orca": {"kubernetes", "docker", "containers", "cloud", "devops", "infrastructure"},
-              "cherry": {"desktop", "frontend", "ui", "electron", "tauri", "react", "vue"},
-              "book": {"docs", "documentation", "research", "education", "llm", "ai", "rag"},
-              "switch": {"cli", "terminal", "developer-tools", "editor", "automation"},
+              "robot": {"agent", "agents", "ai-agents", "agentic", "ai", "llm", "chatbot", "automation"},
+              "database": {"database", "sql", "data", "storage", "cache", "postgresql", "redis"},
+              "rocket": {"cli", "developer-tools", "terminal", "build", "ci", "performance", "compiler"},
+              "shield": {"security", "auth", "privacy", "authentication", "passwords", "vpn"},
+              "planet": {"networking", "network", "proxy", "dns", "http", "router", "browser"},
+              "sprout": {"framework", "library", "education", "learning", "tutorial"},
+              "potion": {"science", "data-science", "machine-learning", "analytics", "testing"},
+              "palette": {"desktop", "frontend", "ui", "electron", "design", "react", "vue"},
+              "compass": {"search", "research", "maps", "rss", "feeds", "news", "discovery"},
+              "cloud": {"cloud", "devops", "infrastructure", "hosting", "serverless"},
+              "headphones": {"podcast", "audio", "music", "player", "speech", "media"},
+              "gamepad": {"games", "game", "gaming", "game-engine", "emulator"},
+              "helm": {"kubernetes", "k8s", "helm", "orchestration"},
+              "cargo": {"docker", "container", "containers", "packaging"},
+              "llama": {"llama", "inference", "gguf", "ollama"},
+              "cottage": {"home", "home-assistant", "iot", "home-automation"},
+              "lobster": {"openclaw", "mcp", "chat", "messaging"},
+              "lantern": {"rag", "retrieval", "knowledge-graph", "embeddings"},
+              "hourglass": {"progress", "progress-bar", "monitoring", "observability", "time"},
+              "scroll": {"docs", "documentation", "markdown", "writing", "wiki"},
           }
 
-          def choose_icon(key, info):
-              if key in overrides:
-                  return overrides[key]
-              tags = set(info.get("topics") or []) | set(re.split(r"[-_./]+", key))
-              for icon, keywords in themes.items():
-                  if tags & keywords:
-                      return icon
-              # Keep unclassified projects consistent across refreshes and renames.
-              return tuple(themes)[info["id"] % len(themes)]
+          def assign_icons(projects, metadata):
+              # Reserve visible projects' own artwork before allocating the shared pool.
+              chosen = {r: overrides[r.casefold()] for r in projects if r.casefold() in overrides}
+              usage = Counter(chosen.values())
+              pool = list(themes)
+              reserved = set(overrides.values())
+
+              # Give older contributions first choice, independent of stars and search order.
+              def first_merge(repo):
+                  return min(projects[repo])[0], metadata[repo]["id"]
+
+              for repo in sorted(projects.keys() - chosen.keys(), key=first_merge):
+                  info = metadata[repo]
+                  tags = set(info.get("topics") or []) | set(re.split(r"[-_./]+", repo.casefold()))
+                  offset = info["id"] % len(pool)
+
+                  # Minimize reuse, then match topics. Use the repo ID to break ties.
+                  icon = min(
+                      pool[offset:] + pool[:offset],
+                      key=lambda name: (usage[name], -len(themes[name] & tags), name in reserved),
+                  )
+                  chosen[repo] = icon
+                  usage[icon] += 1
+              return chosen
 
           def merged_prs(first, last):
               query = quote_plus(f"author:zishuQ is:public is:pr is:merged created:{first}..{last}")
@@ -175,7 +214,7 @@ jobs:
               change = descriptions.get((repo.casefold(), n), pr["title"])
               candidates.setdefault(repo, []).append((merged_at, n, change))
 
-          names, stars, artwork, by_project = {}, {}, {}, {}
+          names, stars, metadata, by_project = {}, {}, {}, {}
           for repo, prs in candidates.items():
               info = api("repos/" + repo)
               key = repo.casefold()
@@ -188,10 +227,11 @@ jobs:
                   continue
               names[repo] = configured.get(key, info["name"])
               stars[repo] = info["stargazers_count"]
-              artwork[repo] = choose_icon(key, info)
+              metadata[repo] = info
               by_project[repo] = prs
           if not by_project:
               raise RuntimeError("No verified merges, keeping the previous README")
+          artwork = assign_icons(by_project, metadata)
           total = sum(len(prs) for prs in by_project.values())
           print(f"Displaying {total} merged PRs in {len(by_project)} public projects")
 

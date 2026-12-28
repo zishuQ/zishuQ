@@ -68,11 +68,11 @@
       </td>
     </tr>
     <tr>
-      <td valign="middle"><a href="https://github.com/bytedance/deer-flow"><picture><img src="./assets/pixel/signal.svg" width="32" align="absmiddle" alt="" /></picture> <strong>deer-flow</strong></a></td>
+      <td valign="middle"><a href="https://github.com/bytedance/deer-flow"><picture><img src="./assets/pixel/deer.svg" width="32" align="absmiddle" alt="" /></picture> <strong>deer-flow</strong></a></td>
       <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>86,844</strong></td>
       <td valign="middle">
         <details>
-          <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/bytedance/deer-flow/pull/9905">#9905</a> fix(tui): report stdin failures through the headless CLI error handlers</summary>
+          <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-deer.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-deer.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/bytedance/deer-flow/pull/9905">#9905</a> fix(tui): report stdin failures through the headless CLI error handlers</summary>
           <div><a href="https://github.com/bytedance/deer-flow/pull/9906">#9906</a> fix(tui): handle unencodable titles in the plain thread list</div>
         </details>
       </td>
