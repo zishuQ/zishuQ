@@ -122,3 +122,31 @@
 </table>
 
 <!-- contributions:end -->
+
+## <picture><img src="./assets/pixel/toolbox.svg" width="34" align="absmiddle" alt="" /></picture> Tech Stack
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/stack-mobile.svg">
+    <img src="./assets/stack.svg" width="100%" alt="Python, TypeScript, Java, Go, React, FastAPI, PostgreSQL, Redis, Docker and Linux">
+  </picture>
+</p>
+
+<details>
+<summary>Languages, frameworks &amp; infrastructure</summary>
+
+| Area | Technologies |
+| :--- | :--- |
+| Languages | Python, TypeScript, Java, Go |
+| Frameworks &amp; libraries | FastAPI, React |
+| Data stores | PostgreSQL, Redis |
+| Infrastructure | Docker, Linux |
+
+</details>
+
+<p align="center">
+  <picture>
+    <source media="(max-width: 600px)" srcset="./assets/activity-mobile.svg">
+    <img src="./assets/activity.svg" width="100%" alt="GitHub activity over the past year. A pixel snake follows my contribution days.">
+  </picture>
+</p>
