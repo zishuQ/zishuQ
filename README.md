@@ -2,14 +2,23 @@
   <picture>
     <source media="(max-width: 600px)" srcset="./assets/lake-mobile.png">
     <source media="(prefers-reduced-motion: reduce)" srcset="./assets/lake-still.png">
-    <img src="./assets/lake.png" width="100%" alt="zishuQ · Open source contributions in AI tools, networking and RSS. A lakeside cabin under the northern lights.">
+    <img src="./assets/lake.png" width="100%" alt="zishuQ · AI agent and backend developer, open source contributor. A lakeside cabin under the northern lights.">
   </picture>
 </p>
 
 <p align="center">
-  <a href="https://github.com/stablyai/orca/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/orca-mobile.png"><img src="./assets/orca.png" width="32%" alt="Orca · View my merged pull requests"></picture></a>
-  <a href="https://github.com/assafelovic/gpt-researcher/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/research-mobile.png"><img src="./assets/research.png" width="32%" alt="GPT Researcher · View my merged pull requests"></picture></a>
-  <a href="https://github.com/CherryHQ/cherry-studio/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/cherry-mobile.png"><img src="./assets/cherry.png" width="32%" alt="Cherry Studio · View my merged pull requests"></picture></a>
+  <a href="#-open-source"><picture><source media="(max-width: 600px)" srcset="./assets/map-mobile.png"><img src="./assets/map.png" width="100%" alt="Contribution log · Jump to the list of merged pull requests"></picture></a>
+</p>
+
+<p align="center">
+  <a href="https://github.com/anomalyco/opencode/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/card-0-mobile.png"><img src="./assets/card-0.png" width="55%" alt="OpenCode · Render plugin images · Terminal UI. View my merged pull requests."></picture></a>
+  <a href="https://github.com/stablyai/orca/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/card-1-mobile.png"><img src="./assets/card-1.png" width="43%" alt="Orca · Hide echoed replies · Agent workflows. View my merged pull requests."></picture></a><br>
+  <a href="https://github.com/farion1231/cc-switch/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/card-2-mobile.png"><img src="./assets/card-2.png" width="43%" alt="CC Switch · Enforce timeouts · API proxy. View my merged pull requests."></picture></a>
+  <a href="https://github.com/2dust/v2rayN/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/card-3-mobile.png"><img src="./assets/card-3.png" width="55%" alt="v2rayN · Add a TUN routing switch · Networking. View my merged pull requests."></picture></a><br>
+  <a href="https://github.com/bytedance/deer-flow/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/card-4-mobile.png"><img src="./assets/card-4.png" width="48%" alt="DeerFlow · Report CLI errors · Agent tools. View my merged pull requests."></picture></a>
+  <a href="https://github.com/CherryHQ/cherry-studio/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/card-5-mobile.png"><img src="./assets/card-5.png" width="50%" alt="Cherry Studio · Check video support · AI desktop. View my merged pull requests."></picture></a><br>
+  <a href="https://github.com/DIYgod/RSSHub/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/card-6-mobile.png"><img src="./assets/card-6.png" width="39%" alt="RSSHub · Add a climate feed · RSS routes. View my merged pull requests."></picture></a>
+  <a href="https://github.com/assafelovic/gpt-researcher/pulls?q=is%3Apr+is%3Amerged+author%3AzishuQ"><picture><source media="(max-width: 600px)" srcset="./assets/card-7-mobile.png"><img src="./assets/card-7.png" width="59%" alt="GPT Researcher · Keep valid search results · Research tools. View my merged pull requests."></picture></a>
 </p>
 
 <!-- contributions:start -->
