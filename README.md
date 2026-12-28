@@ -7,7 +7,7 @@
 </p>
 
 <p align="center">
-  <a href="#-open-source"><picture><source media="(max-width: 600px)" srcset="./assets/map-mobile.png"><img src="./assets/map.png" width="100%" alt="Contribution log · Jump to the list of merged pull requests"></picture></a>
+  <a href="#user-content--open-source"><picture><source media="(max-width: 600px)" srcset="./assets/map-mobile.png"><img src="./assets/map.png" width="100%" alt="Contribution log · Jump to the list of merged pull requests"></picture></a>
 </p>
 
 <p align="center">
