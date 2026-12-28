@@ -29,14 +29,14 @@
   <tbody>
     <tr>
       <td valign="middle"><a href="https://github.com/anomalyco/opencode"><picture><img src="./assets/pixel/terminal.svg" width="32" align="absmiddle" alt="" /></picture> <strong>OpenCode</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>236,915</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>236,936</strong></td>
       <td valign="middle">
         <strong>1&#160;PR</strong> <kbd><picture><img src="./assets/pixel/gem-terminal.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/anomalyco/opencode/pull/76588">#76588</a> Render plugin images in virtual list rows.
       </td>
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/stablyai/orca"><picture><img src="./assets/pixel/orca.svg" width="32" align="absmiddle" alt="" /></picture> <strong>Orca</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>217,060</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>217,253</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>5&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/stablyai/orca/pull/69856">#69856</a> Skip folder reads under collapsed parents.</summary>
@@ -49,7 +49,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/farion1231/cc-switch"><picture><img src="./assets/pixel/switch.svg" width="32" align="absmiddle" alt="" /></picture> <strong>CC&#160;Switch</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>164,443</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>164,458</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-switch.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-switch.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/farion1231/cc-switch/pull/10670">#10670</a> Enforce the initial timeout for streamed Responses API requests.</summary>
@@ -69,7 +69,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/bytedance/deer-flow"><picture><img src="./assets/pixel/signal.svg" width="32" align="absmiddle" alt="" /></picture> <strong>deer-flow</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>86,839</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>86,844</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/bytedance/deer-flow/pull/9905">#9905</a> fix(tui): report stdin failures through the headless CLI error handlers</summary>
@@ -79,7 +79,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/CherryHQ/cherry-studio"><picture><img src="./assets/pixel/cherry.svg" width="32" align="absmiddle" alt="" /></picture> <strong>Cherry Studio</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>54,862</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>54,865</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>3&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/CherryHQ/cherry-studio/pull/28149">#28149</a> Block unsupported Astra videos before sending.</summary>
@@ -101,7 +101,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/assafelovic/gpt-researcher"><picture><img src="./assets/pixel/book.svg" width="32" align="absmiddle" alt="" /></picture> <strong>GPT Researcher</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>31,370</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>31,369</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-book.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-book.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/assafelovic/gpt-researcher/pull/2603">#2603</a> Keep Xquik results with malformed author data.</summary>
