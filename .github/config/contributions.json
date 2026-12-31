@@ -1,0 +1,290 @@
+{
+  "username": "zishuQ",
+  "min_stars_exclusive": 10000,
+  "exclude_own_repositories": true,
+  "excluded_repo_ids": [
+    745389302
+  ],
+  "sort_by": "stars",
+  "featured_projects": {
+    "ant-design/ant-design": {
+      "name": "Ant Design",
+      "summaries": {
+        "60434": "Keep Button styles in the CSS layer set by StyleProvider."
+      }
+    },
+    "farion1231/cc-switch": {
+      "name": "CC Switch",
+      "summaries": {
+        "10672": "Make the Claude Desktop Auto Mode server check optional.",
+        "10671": "Stop resending reasoning signatures that Claude has rejected.",
+        "10670": "Enforce the initial timeout for streamed Responses API requests.",
+        "10673": "Count tokens across streamed usage formats."
+      }
+    },
+    "stablyai/orca": {
+      "name": "Orca",
+      "summaries": {
+        "69861": "Show why a shared bot could not be downloaded.",
+        "69825": "Check that a room can receive replies before starting a worker.",
+        "69856": "Skip folder reads under collapsed parents.",
+        "69836": "Explain when bot workers override tab preferences.",
+        "69805": "Hide broken reply commands when a plugin hands work to a bot.",
+        "69785": "Hide echoed prompts and subagent callbacks in replies.",
+        "69760": "Use the correct Azure DevOps collection for SSH clones."
+      }
+    },
+    "2dust/v2rayN": {
+      "name": "v2rayN",
+      "summaries": {
+        "10876": "Add a TUN switch for Xray Route Only.",
+        "10875": "Handle Wintun removal when the device is already gone."
+      }
+    },
+    "CherryHQ/cherry-studio": {
+      "name": "Cherry Studio",
+      "summaries": {
+        "28151": "Allow native Antigravity sessions without a model selector.",
+        "28150": "Distinguish folder names with leading or trailing spaces.",
+        "28149": "Block unsupported Astra videos before sending."
+      }
+    },
+    "assafelovic/gpt-researcher": {
+      "name": "GPT Researcher",
+      "summaries": {
+        "2603": "Keep Xquik results with malformed author data.",
+        "2601": "Skip GetXAPI and Xquik calls for zero or negative limits."
+      }
+    },
+    "DIYgod/RSSHub": {
+      "name": "RSSHub",
+      "summaries": {
+        "24361": "Add a feed for WMO seasonal climate reports.",
+        "24296": "Clarify how to diagnose Weibo video and Live Photo failures.",
+        "24295": "Report CAPTCHA challenges on empty Kuaishou profiles."
+      }
+    },
+    "kubernetes/kubernetes": {
+      "name": "Kubernetes",
+      "summaries": {
+        "145071": "Retry reads of allocated DRA resources when scoring nodes."
+      }
+    },
+    "docker/cli": {
+      "name": "Docker CLI",
+      "summaries": {
+        "7651": "Keep the original file if `docker save` or `docker export` stops early."
+      }
+    },
+    "ggml-org/llama.cpp": {
+      "name": "llama.cpp",
+      "summaries": {
+        "36017": "Reject invalid IPv4 addresses when generating JSON from a schema."
+      }
+    },
+    "home-assistant/core": {
+      "name": "Home Assistant",
+      "summaries": {
+        "200015": "Fix play/pause on DLNA players that advertise one action at a time."
+      }
+    },
+    "anomalyco/opencode": {
+      "name": "OpenCode",
+      "summaries": {
+        "76588": "Render plugin images in virtual list rows.",
+        "76529": "Let the Korean input method handle Right Alt on Windows."
+      }
+    },
+    "openclaw/openclaw": {
+      "name": "OpenClaw",
+      "summaries": {
+        "231135": "Identify the settings directory that needs write access.",
+        "224844": "Show approval buttons when connecting a Codex CLI session.",
+        "224583": "Resume Codex sessions in paths that end with spaces."
+      }
+    },
+    "tqdm/tqdm": {
+      "name": "tqdm",
+      "summaries": {
+        "2029": "Show how to format fractional progress with `unit_scale`.",
+        "2028": "Preserve the initial order of progress labels passed as an OrderedDict."
+      }
+    },
+    "tqdm/tqdm.github.io": {
+      "name": "tqdm docs",
+      "summaries": {
+        "9": "Link source references to the matching commit in the library."
+      }
+    }
+  },
+  "icons": {
+    "ant-design/ant-design": "ant-design",
+    "anomalyco/opencode": "terminal",
+    "stablyai/orca": "orca",
+    "farion1231/cc-switch": "switch",
+    "2dust/v2rayN": "plane",
+    "bytedance/deer-flow": "deer",
+    "CherryHQ/cherry-studio": "cherry",
+    "DIYgod/RSSHub": "signal",
+    "assafelovic/gpt-researcher": "book",
+    "kubernetes/kubernetes": "helm",
+    "docker/cli": "cargo",
+    "ggml-org/llama.cpp": "llama",
+    "home-assistant/core": "cottage",
+    "openclaw/openclaw": "lobster",
+    "HKUDS/LightRAG": "lantern",
+    "tqdm/tqdm": "hourglass",
+    "tqdm/tqdm.github.io": "scroll"
+  },
+  "themes": {
+    "robot": [
+      "agent",
+      "agentic",
+      "agents",
+      "ai",
+      "ai-agents",
+      "automation",
+      "chatbot",
+      "llm"
+    ],
+    "database": [
+      "cache",
+      "data",
+      "database",
+      "postgresql",
+      "redis",
+      "sql",
+      "storage"
+    ],
+    "rocket": [
+      "build",
+      "ci",
+      "cli",
+      "compiler",
+      "developer-tools",
+      "performance",
+      "terminal"
+    ],
+    "shield": [
+      "auth",
+      "authentication",
+      "passwords",
+      "privacy",
+      "security",
+      "vpn"
+    ],
+    "planet": [
+      "browser",
+      "dns",
+      "http",
+      "network",
+      "networking",
+      "proxy",
+      "router"
+    ],
+    "sprout": [
+      "education",
+      "framework",
+      "learning",
+      "library",
+      "tutorial"
+    ],
+    "potion": [
+      "analytics",
+      "data-science",
+      "machine-learning",
+      "science",
+      "testing"
+    ],
+    "palette": [
+      "design",
+      "desktop",
+      "electron",
+      "frontend",
+      "react",
+      "ui",
+      "vue"
+    ],
+    "compass": [
+      "discovery",
+      "feeds",
+      "maps",
+      "news",
+      "research",
+      "rss",
+      "search"
+    ],
+    "cloud": [
+      "cloud",
+      "devops",
+      "hosting",
+      "infrastructure",
+      "serverless"
+    ],
+    "headphones": [
+      "audio",
+      "media",
+      "music",
+      "player",
+      "podcast",
+      "speech"
+    ],
+    "gamepad": [
+      "emulator",
+      "game",
+      "game-engine",
+      "games",
+      "gaming"
+    ],
+    "helm": [
+      "helm",
+      "k8s",
+      "kubernetes",
+      "orchestration"
+    ],
+    "cargo": [
+      "container",
+      "containers",
+      "docker",
+      "packaging"
+    ],
+    "llama": [
+      "gguf",
+      "inference",
+      "llama",
+      "ollama"
+    ],
+    "cottage": [
+      "home",
+      "home-assistant",
+      "home-automation",
+      "iot"
+    ],
+    "lobster": [
+      "chat",
+      "mcp",
+      "messaging",
+      "openclaw"
+    ],
+    "lantern": [
+      "embeddings",
+      "knowledge-graph",
+      "rag",
+      "retrieval"
+    ],
+    "hourglass": [
+      "monitoring",
+      "observability",
+      "progress",
+      "progress-bar",
+      "time"
+    ],
+    "scroll": [
+      "docs",
+      "documentation",
+      "markdown",
+      "wiki",
+      "writing"
+    ]
+  }
+}

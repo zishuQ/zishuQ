@@ -1,0 +1,25 @@
+name: Update open source contributions
+
+on:
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: profile-contributions
+
+jobs:
+  update:
+    if: github.repository == 'zishuQ/zishuQ' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+      - name: Discover public projects and refresh merged PRs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python3 .github/scripts/contributions.py --publish
