@@ -35,7 +35,7 @@
   <tbody>
     <tr>
       <td valign="middle"><a href="https://github.com/openclaw/openclaw"><picture><img src="./assets/pixel/lobster.svg" width="32" align="absmiddle" alt="" /></picture> <strong>OpenClaw</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>397,239</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>397,245</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-lobster.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-lobster.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/openclaw/openclaw/pull/224583">#224583</a> Resume Codex sessions in paths that end with spaces.</summary>
@@ -45,14 +45,14 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/anomalyco/opencode"><picture><img src="./assets/pixel/terminal.svg" width="32" align="absmiddle" alt="" /></picture> <strong>OpenCode</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>238,461</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>238,609</strong></td>
       <td valign="middle">
         <strong>1&#160;PR</strong> <kbd><picture><img src="./assets/pixel/gem-terminal.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/anomalyco/opencode/pull/76588">#76588</a> Render plugin images in virtual list rows.
       </td>
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/stablyai/orca"><picture><img src="./assets/pixel/orca.svg" width="32" align="absmiddle" alt="" /></picture> <strong>Orca</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>228,999</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>229,628</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>5&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-orca.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/stablyai/orca/pull/69856">#69856</a> Skip folder reads under collapsed parents.</summary>
@@ -65,7 +65,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/farion1231/cc-switch"><picture><img src="./assets/pixel/switch.svg" width="32" align="absmiddle" alt="" /></picture> <strong>CC&#160;Switch</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>165,609</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>165,675</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-switch.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-switch.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/farion1231/cc-switch/pull/10670">#10670</a> Enforce the initial timeout for streamed Responses API requests.</summary>
@@ -75,7 +75,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/2dust/v2rayN"><picture><img src="./assets/pixel/plane.svg" width="32" align="absmiddle" alt="" /></picture> <strong>v2rayN</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>124,282</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>124,314</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-plane.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-plane.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/2dust/v2rayN/pull/10876">#10876</a> Add a TUN switch for Xray Route Only.</summary>
@@ -85,14 +85,14 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/ant-design/ant-design"><picture><img src="./assets/pixel/ant-design.svg" width="32" align="absmiddle" alt="" /></picture> <strong>Ant Design</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>100,862</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>100,865</strong></td>
       <td valign="middle">
         <strong>1&#160;PR</strong> <kbd><picture><img src="./assets/pixel/gem-ant-design.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/ant-design/ant-design/pull/60434">#60434</a> Keep Button styles in the CSS layer set by StyleProvider.
       </td>
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/career-ops-hq/career-ops"><picture><img src="./assets/pixel/robot.svg" width="32" align="absmiddle" alt="" /></picture> <strong>career-ops</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>92,098</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>92,203</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>4&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-robot.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-robot.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-robot.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-robot.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/career-ops-hq/career-ops/pull/10548">#10548</a> fix(phenom): keep the requisition ID across job boards</summary>
@@ -104,7 +104,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/bytedance/deer-flow"><picture><img src="./assets/pixel/deer.svg" width="32" align="absmiddle" alt="" /></picture> <strong>deer-flow</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>88,484</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>88,567</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-deer.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-deer.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/bytedance/deer-flow/pull/9905">#9905</a> fix(tui): report stdin failures through the headless CLI error handlers</summary>
@@ -114,7 +114,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/CherryHQ/cherry-studio"><picture><img src="./assets/pixel/cherry.svg" width="32" align="absmiddle" alt="" /></picture> <strong>Cherry Studio</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>55,041</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>55,056</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>8&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture> <picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-cherry.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/CherryHQ/cherry-studio/pull/30853">#30853</a> fix(local-model): prefer eligible quants when assigning family priority</summary>
@@ -130,7 +130,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/DIYgod/RSSHub"><picture><img src="./assets/pixel/signal.svg" width="32" align="absmiddle" alt="" /></picture> <strong>RSSHub</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>47,902</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>47,907</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>3&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-signal.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/DIYgod/RSSHub/pull/24361">#24361</a> Add a feed for WMO seasonal climate reports.</summary>
@@ -141,7 +141,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/vlang/v"><picture><img src="./assets/pixel/rocket.svg" width="32" align="absmiddle" alt="" /></picture> <strong>v</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>38,337</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>38,338</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>5&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-rocket.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-rocket.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-rocket.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-rocket.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-rocket.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/vlang/v/pull/38883">#38883</a> yaml: fold line breaks next to opening and closing quotes</summary>
@@ -154,7 +154,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/assafelovic/gpt-researcher"><picture><img src="./assets/pixel/book.svg" width="32" align="absmiddle" alt="" /></picture> <strong>GPT Researcher</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>31,433</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>31,434</strong></td>
       <td valign="middle">
         <details>
           <summary><strong>2&#160;PRs</strong> <kbd><picture><img src="./assets/pixel/gem-book.svg" width="14" align="absmiddle" alt="" /></picture><picture><img src="./assets/pixel/gem-book.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/assafelovic/gpt-researcher/pull/2603">#2603</a> Keep Xquik results with malformed author data.</summary>
@@ -175,7 +175,7 @@
     </tr>
     <tr>
       <td valign="middle"><a href="https://github.com/home-assistant/home-assistant.io"><picture><img src="./assets/pixel/cottage.svg" width="32" align="absmiddle" alt="" /></picture> <strong>home-assistant.io</strong></a></td>
-      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>10,509</strong></td>
+      <td valign="middle" align="right"><picture><img src="./assets/pixel/star.svg" width="18" align="absmiddle" alt="" /></picture> <strong>10,515</strong></td>
       <td valign="middle">
         <strong>1&#160;PR</strong> <kbd><picture><img src="./assets/pixel/gem-cottage.svg" width="14" align="absmiddle" alt="" /></picture></kbd> &#160;<picture><img src="./assets/pixel/merged.svg" width="16" align="absmiddle" alt="" /></picture>&#160;<strong>Merged</strong><br><a href="https://github.com/home-assistant/home-assistant.io/pull/52311">#52311</a> Keep the search term when opening the entity and system integrations list
       </td>
