@@ -693,6 +693,7 @@
 <use xlink:href="#tile" x="1080" y="315"/>
 <g transform="translate(1080 315)"><animate attributeName="opacity" dur="28.914s" repeatCount="indefinite" calcMode="linear" values="1;1;.18;.18;1;1" keyTimes="0.000000;0.860759;0.864979;0.982406;0.995064;1.000000"/>
 <use xlink:href="#gem1"/></g>
+<use xlink:href="#tile" x="1080" y="335"/>
 <svg x="26" y="194" width="1068" height="162" overflow="hidden"><use xlink:href="#racer" x="14" y="21"/></svg>
 <g transform="translate(40 215)" opacity="0"><animate attributeName="opacity" dur="28.914s" repeatCount="indefinite" calcMode="linear" values="0;0;1;0;0" keyTimes="0.000000;0.004219;0.008439;0.021097;1.000000"/><g><animateTransform attributeName="transform" type="scale" dur="28.914s" repeatCount="indefinite" values="0;0;.85;1.65;1.65" keyTimes="0.000000;0.004219;0.008439;0.021097;1.000000"/><use xlink:href="#burst"/></g></g>
 <g transform="translate(40 235)" opacity="0"><animate attributeName="opacity" dur="28.914s" repeatCount="indefinite" calcMode="linear" values="0;0;1;0;0" keyTimes="0.000000;0.008439;0.012658;0.025316;1.000000"/><g><animateTransform attributeName="transform" type="scale" dur="28.914s" repeatCount="indefinite" values="0;0;.85;1.65;1.65" keyTimes="0.000000;0.008439;0.012658;0.025316;1.000000"/><use xlink:href="#burst"/></g></g>
